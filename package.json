@@ -1,0 +1,31 @@
+{
+  "name": "project-ii",
+  "version": "1.0.0",
+  "description": "Website quản lí cửa hàng",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theducminh/Project-II.git"
+  },
+  "author": "Ducminh",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/theducminh/Project-II/issues"
+  },
+  "homepage": "https://github.com/theducminh/Project-II#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "mssql": "^11.0.1",
+    "project-ii": "file:"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.1.5"
+  },
+  "keywords": []
+}

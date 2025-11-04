@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang chủ</title>
+  <!--<script src="https://cdn.tailwindcss.com"></script>--> 
+  <link href="./output.css" rel="stylesheet">
+  <script src="script1.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="script2.js" defer></script>
+  <script src="script3.js" defer></script>
+  <script src="script4.js" defer></script>
+  <script src="script5.js" defer></script>
+  <script src="script6.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+<body class="h-screen flex flex-col">
+  <!-- Top Navigator -->
+<div class="w-full bg-yellow-400 flex justify-end space-x-2 p-2 relative" id="topbar">
+  <button class="px-4 py-1 rounded bg-yellow-500">Góp ý</button>
+  <button class="px-4 py-1 rounded bg-yellow-500">Hỗ trợ</button>
+  <div class="relative">
+    <button onclick="toggleDropdown()" class="px-4 py-1 rounded bg-yellow-500 flex items-center space-x-1">
+      <span id="usernameDisplay"></span>
+      <svg class="w-4 h-4 inline-block" fill="none" stroke="currentColor" stroke-width="2"
+           viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </button>
+    <div id="accountDropdown" class="absolute right-0 mt-2 w-48 bg-white rounded shadow-lg hidden z-10">
+      <div class="px-4 py-2 border-b">Thông tin tài khoản</div>
+      <button onclick="logout()" class="w-full text-left px-4 py-2 hover:bg-gray-100">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+
+  <div class="flex flex-1">
+    <!-- Left Navigator -->
+    <div class="w-1/6 flex flex-col">
+      <div class="bg-yellow-500 text-center py-4 font-bold" onclick="showTab('home')">Trang chủ</div>
+      <ul class="bg-blue-500 text-white flex-1">
+        <li class="hover:bg-blue-600 py-3 text-center cursor-pointer" onclick="showTab('employees')">
+          Quản lí nhân viên
+        </li>
+        <li class="hover:bg-blue-600 py-3 text-center cursor-pointer" onclick="showTab('products')">
+          Quản lí sản phẩm
+        </li>
+        <li class="hover:bg-blue-600 py-3 text-center cursor-pointer" onclick="showTab('orders')">
+          Quản lý đơn hàng
+        </li>
+        <li class="hover:bg-blue-600 py-3 text-center cursor-pointer" onclick="showTab('suppliers')">
+          Quản lý nhà cung cấp
+        </li>
+        <li class="hover:bg-blue-600 py-3 text-center cursor-pointer" onclick="showTab('customers')">
+          Quản lý khách hàng
+        </li>
+        <li class="hover:bg-blue-600 py-3 text-center cursor-pointer" onclick="showTab('DataVisualization')">
+          Trực quan dữ liệu
+        </li>
+      </ul>
+      <div class="bg-red-500 text-white text-center py-4">
+        Cài đặt & thương hiệu
+      </div>
+    </div>
+    
+
+    <!-- Main Content -->
+    <div class="flex-1 p-6 overflow-auto">
+      <!--Trang chủ-->
+      <div id="home" class="tab-pane">
+        <div class="bg-white p-6 rounded-lg shadow-md space-y-8">
+          <!-- Giới thiệu chung -->
+          <section>
+            <h1 class="text-3xl font-bold text-blue-700 mb-3">Chào mừng đến với Siêu Thị ABC!</h1>
+            <p class="text-gray-700 text-lg">
+              Siêu Thị ABC là điểm đến mua sắm lý tưởng dành cho mọi gia đình. Chúng tôi cung cấp hàng ngàn mặt hàng đa dạng từ thực phẩm, đồ dùng gia đình, đồ điện tử, đến sản phẩm chăm sóc cá nhân, với phương châm: <strong>"Chất lượng - Giá tốt - Phục vụ tận tâm"</strong>.
+            </p>
+          </section>
+      
+          <!-- Đội ngũ -->
+          <section>
+            <h2 class="text-2xl font-semibold text-green-700 mb-2">Đội ngũ nhân viên chuyên nghiệp</h2>
+            <p class="text-gray-700">
+              Với hơn 200 nhân viên được đào tạo bài bản, thân thiện và tận tình, Siêu Thị ABC luôn sẵn sàng hỗ trợ khách hàng trong mọi nhu cầu. Đội ngũ quản lý giàu kinh nghiệm luôn không ngừng đổi mới để mang lại trải nghiệm tốt nhất.
+            </p>
+          </section>
+      
+          <!-- Giá cả và chất lượng -->
+          <section>
+            <h2 class="text-2xl font-semibold text-yellow-700 mb-2">Giá cả hợp lý, chất lượng đảm bảo</h2>
+            <p class="text-gray-700">
+              Chúng tôi luôn cam kết cung cấp sản phẩm với giá cả cạnh tranh đi kèm chất lượng rõ ràng, nguồn gốc xuất xứ minh bạch. Đặc biệt, các mặt hàng tươi sống luôn được kiểm tra kỹ lưỡng mỗi ngày.
+            </p>
+          </section>
+      
+          <!-- Tin tức và khuyến mãi -->
+          <section>
+            <h2 class="text-2xl font-semibold text-red-600 mb-2">Tin tức & Khuyến mãi nổi bật</h2>
+            <ul class="list-disc list-inside text-gray-700">
+              <li>🎉 Mừng sinh nhật Siêu Thị ABC - Giảm giá lên đến 50% từ 10–20/5!</li>
+              <li>🍎 Mua 1 tặng 1 các mặt hàng trái cây tươi từ 6–10/5.</li>
+              <li>🛒 Freeship đơn hàng từ 300.000đ trong bán kính 5km.</li>
+            </ul>
+          </section>
+      
+          <!-- Uy tín và cam kết -->
+          <section>
+            <h2 class="text-2xl font-semibold text-indigo-700 mb-2">Uy tín tạo nên thương hiệu</h2>
+            <p class="text-gray-700">
+              Với hơn 10 năm hoạt động, Siêu Thị ABC đã và đang nhận được sự tin tưởng từ hàng triệu khách hàng. Chúng tôi cam kết:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mt-2">
+              <li>✅ Hoàn tiền 100% nếu sản phẩm không đúng mô tả</li>
+              <li>✅ Giao hàng nhanh, đúng hẹn</li>
+              <li>✅ Hệ thống hỗ trợ khách hàng 24/7</li>
+            </ul>
+          </section>
+      
+          <!-- Hình ảnh -->
+          <section>
+            <img src="anhsieuthi.jpg" alt="Hình ảnh siêu thị" class="w-full rounded-md shadow-md mt-4">
+          </section>
+        </div>
+      </div>
+      <!-- Nhân Viên -->
+      <div id="employees" class="tab-pane hidden">
+        <h2 class="text-2xl font-bold mb-4">Danh Sách Nhân Viên</h2>
+        <input type="text" class="w-full mb-4 px-4 py-2 border rounded-md"
+          placeholder="Tìm kiếm nhân viên " />
+        <button class="mb-4 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600" onclick="showForm('employeeForm')">Thêm nhân
+          viên</button>
+        <table class="w-full border border-gray-300" id="employeeTable">
+          <thead>
+            <tr>
+              <th class="border p-2">STT</th>
+              <th class="border p-2">Mã nhân viên</th>
+              <th class="border p-2">Tên nhân viên</th>
+              <th class="border p-2">Giới tính</th>
+              <th class="border p-2">Email</th>
+              <th class="border p-2">Số điện thoại</th>
+              <th class="border p-2">Chức vụ</th>
+              <th class="border p-2">Mật khẩu</th>
+              <th class="border p-2">Ngày tuyển dụng</th>
+              <th class="border p-2">Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="employeeTableBody">
+            <!-- JS sẽ thêm dữ liệu tại đây -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Form Thêm/Sửa Nhân Viên -->
+      <div id="employeeForm" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+          <h2 class="text-xl font-semibold mb-4">Thêm / Sửa Nhân Viên</h2>
+
+          <form id="formEmployee" class="space-y-4">
+            
+            <div>
+              <label for="employee_id" class="block text-sm font-medium text-gray-700">Mã nhân viên</label>
+              <input type="text" id="employee_id"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700">Tên</label>
+              <input type="text" id="name"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+            
+             <div>
+              <label for="sex" class="block text-sm font-medium text-gray-700">Giới tính</label>
+              <input type="text" id="sex"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div> 
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+              <input type="text" id="email"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-700">Số điện thoại</label>
+              <input type="text" id="phone"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+
+            <div>
+              <label for="position" class="block text-sm font-medium text-gray-700">Chức vụ</label>
+              <input type="text" id="position"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+
+            <div>
+              <label for="password" class="block text-sm font-medium text-gray-700">Mật khẩu</label>
+              <input type="password" id="password"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+
+            <div>
+              <label for="hire_date" class="block text-sm font-medium text-gray-700">Ngày tuyển dụng</label>
+              <input type="date" id="hire_date"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+          </form>
+
+          <div class="mt-6 flex justify-end gap-2">
+            <button onclick="closeForm('employeeForm')"
+              class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">Hủy</button>
+            <button onclick="saveEmployee(event)" type="submit"
+              class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Lưu</button>
+          </div>
+
+          <button onclick="closeForm('employeeForm')" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
+            ✕
+          </button>
+        </div>
+      </div>
+
+
+      <!-- Sản phẩm -->
+      <div id="products" class="tab-pane hidden">
+        <h2 class="text-2xl font-bold mb-4">Quản lý sản phẩm</h2>
+        <input type="text" class="w-full mb-4 px-4 py-2 border rounded-md"
+          placeholder="Tìm kiếm sản phẩm" />
+        <button class="mb-4 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600" onclick="showForm('productForm')">Thêm sản
+          phẩm</button>
+        <table class="w-full border border-gray-300" id="productTable">
+          <thead>
+            <tr>
+              <th class="border p-2">STT</th>
+              <th class="border p-2">Mã sản phẩm</th>
+              <th class="border p-2">Tên sản phẩm</th>
+              <th class="border p-2">Mô tả</th>
+              <th class="border p-2">Giá</th>
+              <th class="border p-2">Số lượng</th>
+              <th class="border p-2">Nhà cung cấp</th>  
+              <th class="border p-2">Hành động</th>
+            </tr>
+          </thead>  
+          <tbody id="productTableBody">
+            <!-- JS sẽ thêm dữ liệu tại đây -->
+          </tbody>    
+        </table>
+        
+      </div>
+
+      <!-- Form Thêm/Sửa Sản Phẩm -->
+      <div id="productForm" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+          <h2 class="text-xl font-semibold mb-4">Thêm / Sửa Sản Phẩm</h2>
+
+          <form id="formProduct" class="space-y-4">
+            <div>
+              <label for="product_id" class="block text-sm font-medium text-gray-700">Mã sản phẩm</label>
+              <input type="text" id="product_id"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+
+            <div>
+              <label for="productName" class="block text-sm font-medium text-gray-700">Tên sản phẩm</label>
+              <input type="text" id="productName"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required> 
+            </div>  
+            <div>
+              <label for="productDescription" class="block text-sm font-medium text-gray-700">Mô tả</label>
+              <textarea id="productDescription"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required></textarea>
+            </div>  
+            <div>
+              <label for="productPrice" class="block text-sm font-medium text-gray-700">Giá</label>
+              <input type="number" id="productPrice"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+            <div>
+              <label for="productQuantity" class="block text-sm font-medium text-gray-700">Số lượng</label>
+              <input type="number" id="productQuantity"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required> 
+            </div>
+            <div>
+              <label for="productSupplier_id" class="block text-sm font-medium text-gray-700">Nhà cung cấp</label>
+              <input type="text" id="productSupplier_id"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+          </form> 
+
+          <div class="mt-6 flex justify-end gap-2">
+            <button onclick="closeForm('productForm')"
+              class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">Hủy</button>
+            <button onclick="saveProduct(event)" type="submit"
+              class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Lưu</button>
+        </div>
+
+          <button onclick="closeForm('productForm')" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
+            ✕
+          </button>
+        </div>
+      </div>
+
+
+      <!-- Đơn hàng -->
+      <div id="orders" class="tab-pane hidden">
+        <h2 class="text-2xl font-bold mb-4">Quản lý đơn hàng</h2>
+        <input type="text" class="w-full mb-4 px-4 py-2 border rounded-md"
+          placeholder="Tìm kiếm đơn hàng" />
+        <button class="mb-4 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600" onclick="showForm('orderForm')">Thêm đơn
+          hàng</button>
+        <table class="w-full border border-gray-300" id="orderTable">
+          <thead>
+            <tr>
+              <th class="border p-2">STT</th>
+              <th class="border p-2">Mã đơn hàng</th>
+              <th class="border p-2">Mã Khách hàng</th>
+              <th class="border p-2">Ngày đặt hàng</th>
+              <th class="border p-2">Trạng thái</th>
+              <th class="border p-2">Tổng tiền</th>        
+              <th class="border p-2">Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody">
+            <!-- JS sẽ thêm dữ liệu tại đây -->
+          </tbody>
+        </table>
+      </div>
+
+        <!-- Form Thêm/Sửa Đơn Hàng -->
+        <div id="orderForm" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+          <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+            <h2 class="text-xl font-semibold mb-4">Thêm / Sửa Đơn Hàng</h2>
+
+            <form id="formOrder" class="space-y-4">
+              <div>
+                <label for="order_id" class="block text-sm font-medium text-gray-700">Mã đơn hàng</label>
+                <input type="text" id="order_id"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  required>
+              </div>
+              <div>
+                <label for="customerCode" class="block text-sm font-medium text-gray-700">Mã khách hàng</label>
+                <input type="text" id="customerCode"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  required>
+              </div>
+              <div>
+                <label for="orderDate" class="block text-sm font-medium text-gray-700">Ngày đặt hàng</label>
+                <input type="date" id="orderDate"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  required>
+              </div>
+              <div>
+                <label for="orderStatus" class="block text-sm font-medium text-gray-700">Trạng thái</label>
+                <input type="text" id="orderStatus"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  required>
+              </div>
+              <div>
+                <label for="totalPrice" class="block text-sm font-medium text-gray-700">Tổng tiền</label>
+                <input type="number" id="totalPrice"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  required>
+              </div>
+            </form>
+            <div class="mt-6 flex justify-end gap-2">
+              <button onclick="closeForm('orderForm')"
+                class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">Hủy</button>
+              <button onclick="saveOrder(event)" type="submit"
+                class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Lưu</button>
+            </div>
+            <button onclick="closeForm('orderForm')" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
+              ✕
+            </button>
+          </div>
+
+      </div>
+
+      <!-- Nhà cung cấp -->
+      <div id="suppliers" class="tab-pane hidden">
+        <h2 class="text-2xl font-bold mb-4">Quản lý nhà cung cấp</h2>
+        <input type="text" class="w-full mb-4 px-4 py-2 border rounded-md"
+          placeholder="Tìm kiếm nhà cung cấp" />
+        <button class="mb-4 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600" onclick="showForm('supplierForm')">Thêm nhà
+          cung cấp</button>
+        <table class="w-full border border-gray-300" id="supplierTable">
+          <thead>
+            <tr>
+              <th class="border p-2">STT</th>
+              <th class="border p-2">Mã nhà cung cấp</th>
+              <th class="border p-2">Tên nhà cung cấp</th>
+              <th class="border p-2">Số điện thoại</th>
+              <th class="border p-2">Email</th>
+              <th class="border p-2">Địa chỉ</th>
+              <th class="border p-2">Hành động</th>
+
+            </tr>
+          </thead>
+          <tbody id="supplierTableBody">
+            <!-- JS sẽ thêm dữ liệu tại đây -->
+          </tbody>
+        </table>
+      </div>
+
+        <!-- Form Thêm/Sửa Nhà Cung Cấp -->
+        <div id="supplierForm" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+          <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+            <h2 class="text-xl font-semibold mb-4">Thêm / Sửa Nhà Cung Cấp</h2>
+
+            <form id="formSupplier" class="space-y-4">
+              <div>
+                <label for="supplier_id" class="block text-sm font-medium text-gray-700">Mã nhà cung cấp</label>
+                <input type="text" id="supplier_id"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  required>
+              </div>
+
+              <div>
+                <label for="supplierName" class="block text-sm font-medium text-gray-700">Tên nhà cung cấp</label>
+                <input type="text" id="supplierName"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  required>
+              </div>
+
+              <div>
+                <label for="supplierPhone" class="block text -sm font-medium text-gray-700">Số điện thoại</label>
+                <input type="text" id="supplierPhone"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  required> 
+               </div>
+              <div>
+                <label for="supplierEmail" class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="text" id="supplierEmail"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  required>
+              </div>
+              <div>
+                <label for="supplierAddress" class="block text-sm font-medium text-gray-700">Địa chỉ</label>
+                <input type="text" id="supplierAddress"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  required>
+                </div>
+            </form>
+            
+            <div class="mt-6 flex justify-end gap-2">
+              <button onclick="closeForm('supplierForm')"
+                class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">Hủy</button>
+              <button onclick="saveSupplier(event)" type="submit"
+                class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Lưu</button>
+            </div>
+            <button onclick="closeForm('supplierForm')" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
+              ✕
+            </button>
+          </div>
+      </div>
+
+      <!-- Khách hàng -->
+      <div id="customers" class="tab-pane hidden">
+        <h2 class="text-2xl font-bold mb-4">Quản lý khách hàng</h2>
+        <input type="text" class="w-full mb-4 px-4 py-2 border rounded-md"
+          placeholder="Tìm kiếm khách hàng" />
+        <button class="mb-4 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600" onclick="showForm('customerForm')">Thêm khách
+          hàng</button>
+        <table class="w-full border border-gray-300" id="customerTable">
+          <thead>
+            <tr>
+              <th class="border p-2">STT</th>
+              <th class="border p-2">Mã khách hàng</th>
+              <th class="border p-2">Tên khách hàng</th>
+              <th class="border p-2">Email</th>
+              <th class="border p-2">Số điện thoại</th>
+              <th class="border p-2">Địa chỉ</th>
+              <th class="border p-2">Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="customerTableBody">
+            <!-- JS sẽ thêm dữ liệu tại đây -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Form Thêm/Sửa Khách Hàng -->
+      <div id="customerForm" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+          <h2 class="text-xl font-semibold mb-4">Thêm / Sửa Khách Hàng</h2>
+
+          <form id="formCustomer" class="space-y-4">
+            <div>
+              <label for="customer_id" class="block text-sm font-medium text-gray-700">Mã khách hàng</label>
+              <input type="text" id="customer_id"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+
+            <div>
+              <label for="customerName" class="block text-sm font-medium text-gray-700">Tên khách hàng</label>
+              <input type="text" id="customerName"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+            <div>
+              <label for="customerEmail" class="block text-sm font-medium text-gray-700">Email</label>
+              <input type="text" id="customerEmail"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+
+            <div>
+              <label for="customerPhone" class="block text-sm font-medium text-gray-700">Số điện thoại</label>
+              <input type="text" id="customerPhone"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+
+            </div>
+            <div>
+              <label for="customerAddress" class="block text-sm font-medium text-gray-700">Địa chỉ</label>
+              <input type="text" id="customerAddress"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                required>
+            </div>
+          </form>
+
+          <div class="mt-6 flex justify-end gap-2">
+            <button onclick="closeForm('customerForm')"
+              class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">Hủy</button>
+            <button onclick="saveCustomer(event)" type="submit"
+              class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Lưu</button>
+          </div>
+          <button onclick="closeForm('customerForm')" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
+            ✕
+          </button>
+        </div>
+    </div>
+
+    <!-- Trực quan hóa dữ liệu -->
+<div id="DataVisualization" class="tab-pane hidden">
+  <h2 class="text-2xl font-bold mb-4">Trực quan dữ liệu từ ngôn ngữ tự nhiên</h2>
+
+  <div class="bg-gray-100 p-4 rounded shadow">
+    <input id="nlpQuery" type="text" class="w-full p-2 border rounded mb-4"
+      placeholder="Ví dụ: Doanh thu theo tháng, sản phẩm bán chạy nhất">
+
+    <button onclick="analyzeQuery()"
+      class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Phân tích</button>
+
+    <div class="mt-6">
+      <canvas id="nlpChart" class="w-full h-auto"></canvas>
+    </div>
+  </div>
+</div>
+
+
+    <!--Chi tiết đơn hàng-->
+    <div id="orderDetails" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-40">
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-4xl p-6 relative">
+    
+    <h2 id="orderDetailsTitle" class="text-2xl font-bold mb-4">Chi tiết đơn hàng</h2>
+
+    <button class="mb-4 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600" onclick="showForm('orderdetailForm')">
+      Thêm sản phẩm
+    </button>
+
+    <table class="w-full border border-gray-300" id="orderDetailsTable">
+      <thead>
+        <tr>
+          <th class="border p-2">STT</th>
+          <th class="border p-2">Mã đơn hàng</th>
+          <th class="border p-2">Mã sản phẩm</th>
+          <th class="border p-2">Số lượng</th>
+          <th class="border p-2">Giá</th>
+          <th class="border p-2">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="orderDetailTableBody">
+        <!-- JS sẽ thêm dữ liệu tại đây -->
+      </tbody>
+    </table>
+
+    <div class="mt-4 text-right">
+      <button onclick="closeForm('orderDetails')" class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">
+        Đóng
+      </button>
+    </div>
+
+    <button onclick="closeForm('orderDetails')" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
+      ✕
+    </button>
+    
+  </div>
+</div>
+
+<!-- Form Thêm/Sửa Chi Tiết Đơn Hàng (đè lên popup orderDetails) -->
+<div id="orderdetailForm" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center hidden z-50">
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+    <h2 class="text-xl font-semibold mb-4">Thêm / Sửa Chi Tiết Đơn Hàng</h2>
+
+    <form id="formOrderDetail" class="space-y-4">
+      <div>
+        <label for="orderid" class="block text-sm font-medium text-gray-700">Mã đơn hàng</label>
+        <input type="text" id="orderid"
+          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+          required>
+      </div>
+      <div>
+        <label for="productid" class="block text-sm font-medium text-gray-700">Mã sản phẩm</label>
+        <input type="text" id="productid"
+          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+          required>
+      </div>
+      <div>
+        <label for="quantity" class="block text-sm font-medium text-gray-700">Số lượng</label>
+        <input type="number" id="quantity"
+          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+          required>
+      </div>
+      <div>
+        <label for="price" class="block text-sm font-medium text-gray-700">Giá</label>
+        <input type="number" id="price"
+          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"
+          required>
+      </div>
+    </form>
+
+    <div class="mt-6 flex justify-end gap-2">
+      <button onclick="closeForm('orderdetailForm')"
+        class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">Hủy</button>
+      <button onclick="saveOrderDetail(event)" type="submit"
+        class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Lưu</button>
+    </div>
+
+    <button onclick="closeForm('orderdetailForm')" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
+      ✕
+    </button>
+  </div>
+</div>
+  </div>
+</div>
+<!-- Footer -->
+<footer class="bg-gray-800 text-gray-200 py-6 mt-10">
+  <div class="max-w-4xl mx-auto px-4 text-center space-y-2">
+    <h2 class="text-xl font-semibold text-white">Siêu Thị ABC</h2>
+    <p><strong>Địa chỉ:</strong> 123 Đường Nguyễn Văn Cừ, Hoàng Mai, Hà Nội</p>
+    <p>
+      <strong>Website:</strong>
+      <a href="https://sieuthiabc.vn" class="text-blue-400 hover:underline">sieuthiabc.vn</a>
+    </p>
+    <p>
+      <strong>Email:</strong>
+      <a href="mailto:lienhe@sieuthiabc.vn" class="text-blue-400 hover:underline">lienhe@sieuthiabc.vn</a>
+    </p>
+    <p>
+      <strong>Điện thoại:</strong>
+      <a href="tel:02812345678" class="text-blue-400 hover:underline">(028) 1234 5678</a>
+    </p>
+    <p class="text-sm text-gray-400 mt-4">&copy; 2024 Siêu Thị ABC. Thiết kế bởi <a href="#" class="hover:underline text-blue-400">Ducminh</a>.</p>
+  </div>
+</footer>
+
+
+</body> 
+</html>
