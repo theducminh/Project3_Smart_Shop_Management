@@ -1,0 +1,75 @@
+// server.js
+
+import express from "express";
+import cors from "cors";
+import bodyParser from "body-parser";
+import dotenv from "dotenv";
+
+import { supabase } from "./db.js"; // client Supabase
+import registerMiddlewares from "./middlewares/index.js";
+import setupSwagger from "./services/swagger.js";
+
+import employeesRoutes from "./routes/employees.js";
+import productsRoutes from "./routes/products.js";
+import suppliersRoutes from "./routes/suppliers.js";
+import customersRoutes from "./routes/customers.js";
+import ordersRoutes from "./routes/orders.js";
+import orderdetailsRoutes from "./routes/orderdetails.js";
+import nlpRoutes from "./routes/nlp.js";
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// CORS: cho phép mọi origin, method, header
+app.use(cors({
+  origin: "*",
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: false
+}));
+
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+
+// Swagger
+setupSwagger(app);
+
+// Middleware tùy chỉnh
+registerMiddlewares(app);
+
+// Gắn Supabase client vào req để dùng ở route
+app.use((req, res, next) => {
+  req.supabase = supabase;
+  next();
+});
+
+// Routes
+app.use("/api/employees", employeesRoutes);
+app.use("/api/products", productsRoutes);
+app.use("/api/suppliers", suppliersRoutes);
+app.use("/api/customers", customersRoutes);
+app.use("/api/orders", ordersRoutes);
+app.use("/api/orderdetails", orderdetailsRoutes);
+app.use("/api/nlp", nlpRoutes);
+
+app.get("/", (req, res) => res.send("Convenient Market API running"));
+
+// Start server
+(async () => {
+  try {
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (err) {
+    console.error("Failed to start server:", err);
+    process.exit(1);
+  }
+})();
+
+// Graceful shutdown
+process.on("SIGINT", () => {
+  console.log("Shutting down server...");
+  process.exit(0);
+});
