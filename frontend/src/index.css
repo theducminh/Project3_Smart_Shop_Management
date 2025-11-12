@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply font-sans;
+}
+/*File CSS gốc dùng để import Tailwind. 
+Tailwind sẽ tự động quét file .jsx để generate class tương ứng*/
