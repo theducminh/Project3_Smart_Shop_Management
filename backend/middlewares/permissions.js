@@ -1,4 +1,4 @@
-// middlewares/permission.js
+// middlewares/permissions.js
 import { supabase } from "../db.js";
 
 export const requirePermission = (permissionName) => {

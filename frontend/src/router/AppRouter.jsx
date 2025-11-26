@@ -1,6 +1,5 @@
 // frontend/src/router/AppRouter.jsx
 
-// frontend/src/router/AppRouter.jsx
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -12,6 +11,7 @@ import OrdersPage from "../pages/OrdersPage";
 import CustomersPage from "../pages/CustomersPage";
 import NLPAnalyzerPage from "../pages/NLPAnalyzerPage";
 import SuppliersPage from "../pages/SuppliersPage";
+import ProfilePage from "../pages/ProfilePage";
 
 export default function AppRouter() {
   const loggedIn = localStorage.getItem("loggedInUsername");
@@ -35,6 +35,7 @@ export default function AppRouter() {
             <Route path="products" element={<ProductsPage />} />
             <Route path="orders" element={<OrdersPage />} />
             <Route path="nlp" element={<NLPAnalyzerPage />} />
+            <Route path="profile" element={<ProfilePage />} />
 
             {/* Bắt tất cả các route không tồn tại */}
             <Route path="*" element={<Navigate to="/" replace />} />

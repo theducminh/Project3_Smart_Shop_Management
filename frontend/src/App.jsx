@@ -10,6 +10,7 @@ import CustomersPage from "./pages/CustomersPage";
 import OrdersPage from "./pages/OrdersPage";
 import NLPAnalyzerPage from "./pages/NLPAnalyzerPage";
 import SuppliersPage from "./pages/SuppliersPage";
+import ProfilePage from "./pages/ProfilePage";
 
 
 // Middleware route bảo vệ trang
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="products" element={<ProductsPage />} />
         <Route path="orders" element={<OrdersPage />} />
         <Route path="nlp" element={<NLPAnalyzerPage />} />
+        <Route path="profile" element={<ProfilePage />} />
       </Route>
 
       {/* Route mặc định */}

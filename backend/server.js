@@ -16,6 +16,7 @@ import customersRoutes from "./routes/customers.js";
 import ordersRoutes from "./routes/orders.js";
 import orderdetailsRoutes from "./routes/orderdetails.js";
 import nlpRoutes from "./routes/nlp.js";
+import authRoutes from "./routes/auth.js";
 
 dotenv.config();
 
@@ -53,6 +54,9 @@ app.use("/api/customers", customersRoutes);
 app.use("/api/orders", ordersRoutes);
 app.use("/api/orderdetails", orderdetailsRoutes);
 app.use("/api/nlp", nlpRoutes);
+app.use("/api/auth", authRoutes);
+
+
 
 app.get("/", (req, res) => res.send("Convenient Market API running"));
 
