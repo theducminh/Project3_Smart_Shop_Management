@@ -7,8 +7,12 @@ const ProfilePage = () => {
   const [loading, setLoading] = useState(true);
 
   const fetchUser = async () => {
+    setLoading(true);
+    ;
     try {
-      const res = await apiClient.get("/api/auth"); // backend getUser
+      const res = await apiClient.get("/api/auth", { headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },}); 
       setUser(res.data.user);
     } catch (err) {
       toast.error(err.response?.data?.error || "Không thể tải thông tin người dùng");
@@ -60,7 +64,7 @@ const ProfilePage = () => {
         </div>
         <div className="flex justify-between">
           <span className="font-medium text-gray-700">Vai trò:</span>
-          <span>{profile.role || metadata.role || "Chưa cập nhật"}</span>
+          <span>{ metadata.role }</span>
         </div>
         <div className="flex justify-between">
           <span className="font-medium text-gray-700">Ngày tạo tài khoản:</span>

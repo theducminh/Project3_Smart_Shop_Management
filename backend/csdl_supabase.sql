@@ -105,6 +105,98 @@ CREATE TABLE orderdetails (
     user_id uuid REFERENCES users(id)  -- để RLS
 );
 
+--Bảng groups — Nhóm người dùng
+create table if not exists public.groups (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  description text,
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamp default now()
+);
+-- Bảng group_members — Thành viên nhóm + phân quyền=====================
+create table if not exists public.group_members (
+  id uuid primary key default gen_random_uuid(),
+  group_id uuid not null references public.groups(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  role text not null check (role in ('owner', 'manager', 'member')),
+  created_at timestamp default now(),
+
+  unique (group_id, user_id)
+);
+--Bảng tasks — Nhiệm vụ =====================
+create table if not exists public.tasks (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  description text,
+  status text not null default 'todo'
+    check (status in ('todo','in_progress','done','rejected')),
+  priority text default 'normal'
+    check (priority in ('low','normal','high')),
+
+  created_by uuid references auth.users(id),
+  assigned_to uuid references auth.users(id),
+  group_id uuid not null references public.groups(id),
+
+  due_date timestamp,
+  created_at timestamp default now(),
+  updated_at timestamp default now()
+);
+create or replace function update_updated_at()
+returns trigger as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$ language plpgsql;
+
+create trigger update_tasks_updated_at
+before update on public.tasks
+for each row
+execute procedure update_updated_at();
+--Bảng task_reviews — Đánh giá nhiệm vụ =====================
+create table if not exists public.task_reviews (
+  id uuid primary key default gen_random_uuid(),
+  task_id uuid not null references public.tasks(id) on delete cascade,
+  reviewer_id uuid references auth.users(id),
+  comment text,
+  rating int check (rating between 1 and 5),
+  created_at timestamp default now()
+);
+--
+--Bảng notifications — Thông báo realtime   =====================
+create table if not exists public.notifications (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+
+  title text not null,
+  message text,
+  type text default 'info'
+    check (type in ('alert','task','shift','inventory','info')),
+
+  is_read boolean default false,
+
+  created_at timestamp default now()
+);
+
+CREATE TABLE shifts (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  group_id uuid NOT NULL REFERENCES public.groups(id) ON DELETE CASCADE,
+  name text NOT NULL,
+  start_time timestamptz NOT NULL,
+  end_time timestamptz NOT NULL,
+  created_by uuid REFERENCES public.users(id),
+  created_at timestamptz DEFAULT now()
+);
+
+CREATE TABLE shift_members (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  shift_id uuid NOT NULL REFERENCES shifts(id) ON DELETE CASCADE,
+  user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+  role text DEFAULT 'member',
+  UNIQUE(shift_id, user_id)
+);
+
+
 INSERT INTO "employees" ("employee_id", "name", "sex", "email", "phone", "position", "password", "hire_date") VALUES
 ('ST001', 'Ngô Minh An', 'Nam', 'ducminh@gmail.com', '0333333333', 'Nhân viên', 'duc123456@', '2022-02-02'::DATE),
 ('ST003', 'Nguyễn Thị Thư', 'Nữ', 'thunguyen@gmail.com', '0987654234', 'Quản lý', 'thu123456@', '2025-02-12'::DATE),

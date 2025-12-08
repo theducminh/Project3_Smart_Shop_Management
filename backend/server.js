@@ -17,6 +17,10 @@ import ordersRoutes from "./routes/orders.js";
 import orderdetailsRoutes from "./routes/orderdetails.js";
 import nlpRoutes from "./routes/nlp.js";
 import authRoutes from "./routes/auth.js";
+import groupsRoutes from "./routes/groups.js";
+//import groupTaskReviewsRoutes from "./routes/taskReviews.js";
+//import groupTasksRoutes from "./routes/tasks.js";
+//import notificationRoutes from "./routes/notifications.js";
 
 dotenv.config();
 
@@ -25,10 +29,10 @@ const PORT = process.env.PORT || 3000;
 
 // CORS: cho phép mọi origin, method, header
 app.use(cors({
-  origin: "*",
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  origin: "http://localhost:5173",
+  methods: ["GET", "POST", "PUT","PATCH" , "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
-  credentials: false
+  credentials: true
 }));
 
 app.use(bodyParser.json());
@@ -55,7 +59,10 @@ app.use("/api/orders", ordersRoutes);
 app.use("/api/orderdetails", orderdetailsRoutes);
 app.use("/api/nlp", nlpRoutes);
 app.use("/api/auth", authRoutes);
-
+app.use("/api/groups", groupsRoutes);
+//app.use("/api/group-tasks", groupTasksRoutes);
+//app.use("/api/notifications", notificationRoutes);
+//app.use("/api/group-tasks-reviews", groupTaskReviewsRoutes);
 
 
 app.get("/", (req, res) => res.send("Convenient Market API running"));

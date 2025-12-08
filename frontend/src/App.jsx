@@ -11,6 +11,9 @@ import OrdersPage from "./pages/OrdersPage";
 import NLPAnalyzerPage from "./pages/NLPAnalyzerPage";
 import SuppliersPage from "./pages/SuppliersPage";
 import ProfilePage from "./pages/ProfilePage";
+import GroupPage from "./pages/GroupPage";
+import GroupDetailPage from "./pages/GroupDetailPage";
+import CreateGroupPage from "./pages/CreateGroupPage.jsx";
 
 
 // Middleware route bảo vệ trang
@@ -42,6 +45,12 @@ export default function App() {
         <Route path="orders" element={<OrdersPage />} />
         <Route path="nlp" element={<NLPAnalyzerPage />} />
         <Route path="profile" element={<ProfilePage />} />
+        <Route path="groups" element={<GroupPage />} />
+        <Route path="groups/new" element={<CreateGroupPage />} />
+        <Route path="groups/:groupId" element={<GroupDetailPage />}>
+  
+          <Route path=":tabId" element={<GroupDetailPage />} />
+        </Route>
       </Route>
 
       {/* Route mặc định */}

@@ -32,6 +32,10 @@ const DashboardLayout = () => {
       "/nlp": "Mô hình hóa dữ liệu",
       "/customers": "Quản lý khách hàng",
       "/suppliers": "Quản lý nhà cung cấp",
+      "/groups": "Quản lý nhóm",
+      "/groups/members": "Thành viên nhóm",
+      "/groups/shifts": "Ca làm nhóm",
+      "/groups/tasks": "Nhiệm vụ nhóm",
     };
     return map[location.pathname] || "Trang chủ";
   }, [location.pathname]);
@@ -91,25 +95,36 @@ const handleVerifyCodeSubmit = async () => {
 
   try {
     setLoading(true);
-    const token = localStorage.getItem("token");
     const email = localStorage.getItem("userEmail");
-   
+    const token = localStorage.getItem("token");
 
     await apiClient.post(
       "/api/auth/change-password",
-      { email,oldPassword: oldPassword, newPassword: newPassword, code: verifyCode.trim() },
+      { email: email, oldPassword: oldPassword, newPassword: newPassword, code: verifyCode.trim() },
       { headers: { Authorization: `Bearer ${token}` } }
     );
 
-    toast.success("Đổi mật khẩu thành công!");
+     toast.success("Đổi mật khẩu thành công!  Vui lòng đăng nhập lại.");
 
-    // Reset state
+     // 2. Đăng xuất LOCAL (không gọi API logout)
+    localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
+    localStorage.removeItem("userEmail");
+
+    // Xóa token trong axios
+    delete apiClient.defaults.headers.common["Authorization"];
+
+    // 3. Reset state giao diện
     setVerifyCode("");
     setOldPassword("");
     setNewPassword("");
     setConfirmPassword("");
     setShowVerifyModal(false);
     setShowChangePwd(false);
+
+    // 4. Điều hướng về login
+    navigate("/login");
+
   } catch (err) {
     toast.error(err.response?.data?.error || "Mã xác thực không đúng!");
     console.log(err);
@@ -142,6 +157,7 @@ const handleVerifyCodeSubmit = async () => {
               localStorage.removeItem("token");
               localStorage.removeItem("refreshToken");
               localStorage.removeItem("user");
+              localStorage.removeItem("role");
               navigate("/login", { replace: true });
               toast.success("Đăng xuất thành công!");
             } catch (err) {

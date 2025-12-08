@@ -9,7 +9,10 @@ export default function Sidebar() {
     { name: "Nhà cung cấp", path: "/suppliers" },
     { name: "Sản phẩm", path: "/products" },
     { name: "Đơn hàng", path: "/orders" },
-    { name: "Truy vấn", path: "/nlp" },
+   
+    { name: "Nhóm", path: "/groups" },
+    { name: "Phân tích NLP", path: "/nlp" },
+
   ];
 
   const footerItems = [

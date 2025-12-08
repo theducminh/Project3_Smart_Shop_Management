@@ -18,21 +18,7 @@ export default function Footer() {
             sieuthiabc.vn
           </a>
         </p>
-        <p className="text-xs">
-          <strong>Email:</strong>{" "}
-          <a
-            href="mailto:lienhe@sieuthiabc.vn"
-            className="text-blue-400 hover:underline"
-          >
-            lienhe@sieuthiabc.vn
-          </a>
-        </p>
-        <p className="text-xs">
-          <strong>Điện thoại:</strong>{" "}
-          <a href="tel:02812345678" className="text-blue-400 hover:underline">
-            (028) 1234 5678
-          </a>
-        </p>
+    
         <p className="text-[10px] text-gray-500 mt-1">
           &copy; 2025 Siêu Thị ABC. Thiết kế bởi{" "}
           <a href="#" className="hover:underline text-blue-400">

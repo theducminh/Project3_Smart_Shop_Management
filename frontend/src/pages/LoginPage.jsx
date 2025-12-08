@@ -36,6 +36,7 @@ export default function AuthPage() {
     setLoading(true);
 
     try {
+
       const res = await apiClient.post("/api/auth/login", { email, password });
       const user = res.data.user;
       const mergedUser = { ...user, ...user.profile, ...user.user_metadata };
@@ -44,8 +45,12 @@ export default function AuthPage() {
       localStorage.setItem("token", res.data.session.access_token);
       localStorage.setItem("refreshToken", res.data.session.refresh_token);
       localStorage.setItem("userEmail", mergedUser.email);
+      localStorage.setItem("role", mergedUser.role);
       navigate("/", { replace: true });
       toast.success("Đăng nhập thành công!");
+      window.location.reload();
+
+      
     } catch (err) {
       toast.error(err.response?.data?.error || "Đăng nhập thất bại!");
     } finally {

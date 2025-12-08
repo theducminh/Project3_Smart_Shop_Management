@@ -265,19 +265,24 @@ export const changePassword = async (req, res) => {
 
 export const getUser = async (req, res) => {
   try {
+    const userId = req.user?.id;
+    if (!userId) {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+    
     // 1) Lấy user từ Auth
-    const { data: authData, error: authError } = await supabase.auth.getUser();
+    const { data: authData, error: authError } = await supabaseAdmin.auth.admin.getUserById(userId);
     if (authError || !authData?.user) {
       return res.status(401).json({ error: "Unauthorized" });
     }
-
     const authUser = authData.user;
+
 
     // 2) Lấy user profile từ bảng public.users
     const { data: profile, error: dbError } = await supabase
       .from("users")
       .select("*")
-      .eq("id", authUser.id)
+      .eq("id", userId)
       .single();
 
     if (dbError) {
