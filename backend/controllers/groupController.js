@@ -1,6 +1,6 @@
 //backend/controllers/groupController.js
 // backend/controllers/groupController.js
-import { supabase } from "../db.js";
+import { supabase, supabaseAdmin } from "../db.js";
 
 // =====================
 // GET GROUPS OF USER

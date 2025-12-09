@@ -163,20 +163,16 @@ create table if not exists public.task_reviews (
   created_at timestamp default now()
 );
 --
---Bảng notifications — Thông báo realtime   =====================
-create table if not exists public.notifications (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-
-  title text not null,
+-CREATE TABLE public.notifications (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  title text NOT NULL,
   message text,
-  type text default 'info'
-    check (type in ('alert','task','shift','inventory','info')),
-
-  is_read boolean default false,
-
-  created_at timestamp default now()
+  type text DEFAULT 'info'
+    CHECK (type IN ('alert','task','shift','inventory','info','post_new','post_like')),
+  is_read boolean DEFAULT false,
+  created_at timestamp DEFAULT now()
 );
+
 
 CREATE TABLE shifts (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

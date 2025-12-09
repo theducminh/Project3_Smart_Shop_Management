@@ -20,6 +20,8 @@ import {
   createShift,
   updateShift,
   deleteShift,
+  addShiftMember,
+  removeShiftMember
   
 } from "../controllers/shiftController.js";
 
@@ -83,16 +85,21 @@ router.delete("/:id/members/:memberId", supabaseAuth, removeMember);
 //
 
 // Lấy tất cả ca trực trong nhóm
-router.get("/:id/shifts", supabaseAuth, getShifts);
+router.get("/:groupId/shifts", supabaseAuth, getShifts);
 
 // Thêm ca trực
-router.post("/:id/shifts", supabaseAuth, createShift);
+router.post("/:groupId/shifts", supabaseAuth, createShift);
 
 // Update ca trực
-router.patch("/:id/shifts/:shiftId", supabaseAuth, updateShift);
+router.patch("/:groupId/shifts/:shiftId", supabaseAuth, updateShift);
 
 // Xóa ca trực
-router.delete("/:id/shifts/:shiftId", supabaseAuth, deleteShift);
+router.delete("/:groupId/shifts/:shiftId", supabaseAuth, deleteShift);
+
+// Shift members
+router.post("/:groupId/shifts/:shiftId/members", supabaseAuth, addShiftMember);
+router.delete("/:groupId/shifts/:shiftId/members/:userId", supabaseAuth, removeShiftMember);
+
 
 // Shift members
 //router.get("/:id/shifts/:shiftId/members", supabaseAuth, getShiftMembers);

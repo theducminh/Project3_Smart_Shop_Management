@@ -10,6 +10,7 @@ export default function GroupsPage() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
+  console.log("token: ", token);
 
   const fetchGroups = useCallback(async () => {
     try {

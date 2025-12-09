@@ -4,8 +4,10 @@ import express from "express";
 import cors from "cors";
 import bodyParser from "body-parser";
 import dotenv from "dotenv";
+import http from "http";
+import setupSocket from "./socket/index.js";
 
-import { supabase } from "./db.js"; // client Supabase
+import { supabase, supabaseAdmin } from "./db.js"; // client Supabase
 import registerMiddlewares from "./middlewares/index.js";
 import setupSwagger from "./services/swagger.js";
 
@@ -18,6 +20,8 @@ import orderdetailsRoutes from "./routes/orderdetails.js";
 import nlpRoutes from "./routes/nlp.js";
 import authRoutes from "./routes/auth.js";
 import groupsRoutes from "./routes/groups.js";
+import postRoutes from "./routes/post.js"; 
+import notificationRoutes from "./routes/notifications.js";
 //import groupTaskReviewsRoutes from "./routes/taskReviews.js";
 //import groupTasksRoutes from "./routes/tasks.js";
 //import notificationRoutes from "./routes/notifications.js";
@@ -29,7 +33,7 @@ const PORT = process.env.PORT || 3000;
 
 // CORS: cho phép mọi origin, method, header
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: "*",
   methods: ["GET", "POST", "PUT","PATCH" , "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true
@@ -60,27 +64,27 @@ app.use("/api/orderdetails", orderdetailsRoutes);
 app.use("/api/nlp", nlpRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/groups", groupsRoutes);
+app.use("/api/posts", postRoutes);
+app.use("/api/notifications", notificationRoutes);
 //app.use("/api/group-tasks", groupTasksRoutes);
-//app.use("/api/notifications", notificationRoutes);
 //app.use("/api/group-tasks-reviews", groupTaskReviewsRoutes);
 
 
-app.get("/", (req, res) => res.send("Convenient Market API running"));
+// ========================
+// START HTTP + SOCKET
+// ========================
+const httpServer = http.createServer(app);
 
-// Start server
-(async () => {
-  try {
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  } catch (err) {
-    console.error("Failed to start server:", err);
-    process.exit(1);
-  }
-})();
+// Khởi tạo Socket.IO (tách file)
+const io = setupSocket(httpServer);
+
+// truyền io cho toàn app
+app.locals.io = io;
+
+httpServer.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+});
 
 // Graceful shutdown
-process.on("SIGINT", () => {
-  console.log("Shutting down server...");
-  process.exit(0);
-});
+process.on("SIGINT", () => io.close(() => process.exit(0)));
+process.on("SIGTERM", () => io.close(() => process.exit(0)));

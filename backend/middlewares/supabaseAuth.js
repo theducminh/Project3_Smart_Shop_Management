@@ -1,36 +1,28 @@
 // middlewares/supabaseAuth.js
-import jwt from "jsonwebtoken";
+import { supabaseAdmin } from "../db.js";
 
-
-export const supabaseAuth = (req, res, next) => {
+export const supabaseAuth = async (req, res, next) => {
   try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader)
-      return res.status(401).json({ error: "No token provided" });
-
-    const token = authHeader.split(" ")[1];
-
-    const decoded = jwt.decode(token);
-
-    if (!decoded) {
-      return res.status(401).json({ error: "Invalid token" });
+    const Authorization = req.headers.authorization;
+    if (!Authorization) {
+      return res.status(401).json({ error: "Missing Authorization header" });
     }
 
-    const userId =
-      decoded.sub ||
-      decoded.user_id ||
-      decoded.id ||
-      decoded["https://supabase.io/user_id"];
+    const token = Authorization.replace("Bearer ", "").trim();
 
-    if (!userId) {
-      return res.status(401).json({ error: "Token missing user id" });
+    // Verify token bằng service role
+    const { data, error } = await supabaseAdmin.auth.getUser(token);
+
+    if (error || !data?.user) {
+      return res.status(401).json({ error: "Invalid or expired token" });
     }
 
-    req.user = { id: userId };
+    // Attach user vào request
+    req.user = data.user;
+
     next();
   } catch (err) {
-    console.error("Supabase auth error:", err);
-    return res.status(401).json({ error: "Unauthorized" });
+    console.error("Auth Middleware Error:", err);
+    return res.status(500).json({ error: "Auth middleware failure" });
   }
 };
-

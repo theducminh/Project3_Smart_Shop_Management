@@ -43,12 +43,12 @@ export default function AuthPage() {
       localStorage.setItem("loggedInUsername", mergedUser.username);
       localStorage.setItem("user", JSON.stringify(mergedUser));
       localStorage.setItem("token", res.data.session.access_token);
+      console.log("Access Token:",localStorage.getItem("token"));
       localStorage.setItem("refreshToken", res.data.session.refresh_token);
       localStorage.setItem("userEmail", mergedUser.email);
       localStorage.setItem("role", mergedUser.role);
       navigate("/", { replace: true });
       toast.success("Đăng nhập thành công!");
-      window.location.reload();
 
       
     } catch (err) {

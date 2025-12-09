@@ -4,9 +4,11 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar/Sidebar";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer";
+import { socket } from "../socket/index1.js";
 import apiClient from "../api/apiClient";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+
 
 const DashboardLayout = () => {
   const navigate = useNavigate();
@@ -144,6 +146,7 @@ const handleVerifyCodeSubmit = async () => {
         <Header
           username={username}
           categoryName={categoryName}
+          socket={socket}
           onGetInfo={() => {
             navigate("/profile");
             toast.info("Chuyển đến trang thông tin cá nhân");

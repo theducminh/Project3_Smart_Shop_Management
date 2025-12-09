@@ -1,73 +1,277 @@
-// frontend/src/pages/HomePage.jsx
-import React from "react";
+import React, { useEffect, useState } from "react";
 import supermarketImg from "../assets/anhsieuthi.jpg";
+import apiClient from "../api/apiClient";
+import { toast } from "react-toastify";
+import { socket } from "../socket/index1.js";
 
 
-const HomePage = () => (
-  <div id="home" className="tab-pane">
-    <div className="bg-white p-6 rounded-lg shadow-md space-y-8">
-      <section>
-        <h1 className="text-3xl font-bold text-blue-700 mb-3">
-          Chào mừng đến với Siêu Thị ABC!
-        </h1>
-        <p className="text-gray-700 text-lg">
-          Siêu Thị ABC là điểm đến mua sắm lý tưởng dành cho mọi gia đình. Chúng tôi cung cấp hàng ngàn mặt hàng đa dạng từ thực phẩm, đồ dùng gia đình, đồ điện tử, đến sản phẩm chăm sóc cá nhân, với phương châm:{" "}
-          <strong>"Chất lượng - Giá tốt - Phục vụ tận tâm"</strong>.
-        </p>
-      </section>
+const HomePage = () => {
+  const [posts, setPosts] = useState([]);
+  const [newPost, setNewPost] = useState({ title: "", content: "" });
+  const [editingPost, setEditingPost] = useState(null); // post đang chỉnh sửa
+  const [editData, setEditData] = useState({ title: "", content: "" });
 
-      <section>
-        <h2 className="text-2xl font-semibold text-green-700 mb-2">
-          Đội ngũ nhân viên chuyên nghiệp
-        </h2>
-        <p className="text-gray-700">
-          Với hơn 200 nhân viên được đào tạo bài bản, thân thiện và tận tình, Siêu Thị ABC luôn sẵn sàng hỗ trợ khách hàng trong mọi nhu cầu. Đội ngũ quản lý giàu kinh nghiệm luôn không ngừng đổi mới để mang lại trải nghiệm tốt nhất.
-        </p>
-      </section>
+  const role = localStorage.getItem("role");
 
-      <section>
-        <h2 className="text-2xl font-semibold text-yellow-700 mb-2">
-          Giá cả hợp lý, chất lượng đảm bảo
-        </h2>
-        <p className="text-gray-700">
-          Chúng tôi luôn cam kết cung cấp sản phẩm với giá cả cạnh tranh đi kèm chất lượng rõ ràng, nguồn gốc xuất xứ minh bạch. Đặc biệt, các mặt hàng tươi sống luôn được kiểm tra kỹ lưỡng mỗi ngày.
-        </p>
-      </section>
+  // ---------------------------
+  // FETCH POSTS
+  // ---------------------------
+  const fetchPosts = async () => {
+    try {
+      const res = await apiClient.get("/api/posts");
+      setPosts(res.data || []);
+    } catch (err) {
+      console.error("Fetch posts error:", err);
+    }
+  };
 
-      <section>
-        <h2 className="text-2xl font-semibold text-red-600 mb-2">
-          Tin tức & Khuyến mãi nổi bật
-        </h2>
-        <ul className="list-disc list-inside text-gray-700">
-          <li>🎉 Mừng sinh nhật Siêu Thị ABC - Giảm giá lên đến 50% từ 10–20/5!</li>
-          <li>🍎 Mua 1 tặng 1 các mặt hàng trái cây tươi từ 6–10/5.</li>
-          <li>🛒 Freeship đơn hàng từ 300.000đ trong bán kính 5km.</li>
-        </ul>
-      </section>
+  // ---------------------------
+  // SOCKET LISTENER
+  // ---------------------------
+  useEffect(() => {
+  fetchPosts();
 
-      <section>
-        <h2 className="text-2xl font-semibold text-indigo-700 mb-2">
-          Uy tín tạo nên thương hiệu
-        </h2>
-        <p className="text-gray-700">
-          Với hơn 10 năm hoạt động, Siêu Thị ABC đã và đang nhận được sự tin tưởng từ hàng triệu khách hàng. Chúng tôi cam kết:
-        </p>
-        <ul className="list-disc list-inside text-gray-700 mt-2">
-          <li>✅ Hoàn tiền 100% nếu sản phẩm không đúng mô tả</li>
-          <li>✅ Giao hàng nhanh, đúng hẹn</li>
-          <li>✅ Hệ thống hỗ trợ khách hàng 24/7</li>
-        </ul>
-      </section>
+  socket.on("connect", () => {
+    console.log("⚡ Socket connected:", socket.id);
+    const role = localStorage.getItem("role");
+    socket.emit("joinRoom", { room: role === "admin" ? "admins" : "general" });
+  });
 
-      <section>
+  const events = [
+    ["post:new", (post) => setPosts(prev => [post, ...prev])],
+    ["post:liked", (data) => setPosts(prev => prev.map(p => p.id === data.post_id ? { ...p, likes_count: data.likes_count } : p))],
+    ["post:updated", (post) => setPosts(prev => prev.map(p => p.id === post.id ? post : p))],
+    ["post:deleted", ({ id }) => setPosts(prev => prev.filter(p => p.id !== id))]
+  ];
+
+  events.forEach(([event, handler]) => socket.on(event, handler));
+
+  return () => {
+    events.forEach(([event, handler]) => socket.off(event, handler));
+    socket.off("connect");
+  };
+}, []);
+
+
+  // ---------------------------
+  // ADMIN: CREATE POST
+  // ---------------------------
+  const handlePostSubmit = async (e) => {
+    e.preventDefault();
+    if (!newPost.title.trim()) return;
+
+    try {
+      await apiClient.post("/api/posts", newPost);
+      setNewPost({ title: "", content: "" });
+      toast.success("Đăng bài thành công");
+    } catch (err) {
+      console.error("Create post error:", err);
+    }
+  };
+
+  // ---------------------------
+  // LIKE
+  // ---------------------------
+  const handleLike = async (id) => {
+    try {
+      await apiClient.post(`/api/posts/${id}/like`);
+    } catch (err) {
+      console.error("Like error:", err);
+    }
+  };
+
+  // ---------------------------
+  // ADMIN: DELETE POST
+  // ---------------------------
+  const handleDelete = async (id) => {
+    if (!window.confirm("Bạn có chắc muốn xoá bài viết này?")) return;
+
+    try {
+      await apiClient.delete(`/api/posts/${id}`);
+      toast.success("Xoá bài viết thành công");
+      // socket sẽ cập nhật lại UI
+    } catch (err) {
+      console.error("Delete post error:", err);
+    }
+  };
+
+  // ---------------------------
+  // ADMIN: START EDITING
+  // ---------------------------
+  const startEdit = (post) => {
+    setEditingPost(post.id);
+    setEditData({ title: post.title, content: post.content });
+  };
+
+  // ---------------------------
+  // ADMIN: SAVE UPDATE
+  // ---------------------------
+  const handleUpdate = async (id) => {
+    try {
+      await apiClient.put(`/api/posts/${id}`, editData);
+      setEditingPost(null);
+    } catch (err) {
+      console.error("Update post error:", err);
+    }
+  };
+
+  return (
+    <div className="p-6 max-w-5xl mx-auto space-y-10">
+      {/* HERO */}
+      <section className="bg-white rounded-xl p-6 shadow-md flex flex-col md:flex-row items-center gap-6">
+        <div className="md:w-1/2 space-y-2">
+          <h1 className="text-3xl font-bold text-blue-700">Siêu Thị ABC</h1>
+          <p className="text-gray-600 text-lg">
+            Chất lượng - Giá tốt - Phục vụ tận tâm.
+          </p>
+        </div>
+
         <img
           src={supermarketImg}
-          alt="Hình ảnh siêu thị"
-          className="w-full rounded-md shadow-md mt-4"
+          alt="Siêu thị"
+          className="rounded-xl shadow-md md:w-1/2"
         />
       </section>
+
+      <div className="space-y-10">
+        {/* --------------------------- */}
+        {/* ADMIN CREATE FORM */}
+        {/* --------------------------- */}
+        {role === "admin" && (
+          <div className="bg-white p-4 rounded-xl shadow">
+            <h2 className="text-xl font-semibold mb-2">📝 Đăng bài mới</h2>
+
+            <form onSubmit={handlePostSubmit} className="space-y-3">
+              <input
+                type="text"
+                placeholder="Tiêu đề bài viết..."
+                className="border w-full p-2 rounded-lg"
+                value={newPost.title}
+                onChange={(e) =>
+                  setNewPost((prev) => ({ ...prev, title: e.target.value }))
+                }
+              />
+
+              <textarea
+                placeholder="Nội dung bài viết..."
+                className="border w-full p-2 rounded-lg h-28"
+                value={newPost.content}
+                onChange={(e) =>
+                  setNewPost((prev) => ({ ...prev, content: e.target.value }))
+                }
+              />
+
+              <button
+                type="submit"
+                className="bg-blue-600 text-white w-full py-2 rounded-lg hover:bg-blue-700"
+              >
+                Đăng bài
+              </button>
+            </form>
+          </div>
+        )}
+
+        {/* --------------------------- */}
+        {/* POSTS LIST */}
+        {/* --------------------------- */}
+        <div className="space-y-4">
+          <h2 className="text-2xl font-semibold mb-2">📰 Bảng tin</h2>
+
+          {posts.map((post) => (
+            <div
+              key={post.id}
+              className="bg-white p-5 rounded-xl shadow hover:shadow-lg transition"
+            >
+              {editingPost === post.id ? (
+                <>
+                  {/* EDITING MODE */}
+                  <input
+                    className="border p-2 rounded w-full mb-2"
+                    value={editData.title}
+                    onChange={(e) =>
+                      setEditData((prev) => ({
+                        ...prev,
+                        title: e.target.value,
+                      }))
+                    }
+                  />
+
+                  <textarea
+                    className="border p-2 rounded w-full h-28"
+                    value={editData.content}
+                    onChange={(e) =>
+                      setEditData((prev) => ({
+                        ...prev,
+                        content: e.target.value,
+                      }))
+                    }
+                  />
+
+                  <div className="flex gap-3 mt-3">
+                    <button
+                      onClick={() => handleUpdate(post.id)}
+                      className="bg-green-600 text-white px-4 py-2 rounded-lg"
+                    >
+                      Lưu
+                    </button>
+                    <button
+                      onClick={() => setEditingPost(null)}
+                      className="bg-gray-400 text-white px-4 py-2 rounded-lg"
+                    >
+                      Hủy
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* VIEW MODE */}
+                  <h3 className="text-xl font-bold text-gray-800">
+                    {post.title}
+                  </h3>
+                  <p className="text-gray-600 mt-1">{post.content}</p>
+
+                  <div className="mt-3 flex items-center gap-3">
+                    <button
+                      onClick={() => handleLike(post.id)}
+                      className="text-red-500 text-xl hover:scale-110 transition"
+                    >
+                      ❤️
+                    </button>
+                    <span className="text-gray-600">
+                      {post.likes_count || 0} lượt thích
+                    </span>
+
+                    {/* ADMIN BUTTONS */}
+                    {role === "admin" && (
+                      <div className="ml-auto flex gap-2">
+                        <button
+                          onClick={() => startEdit(post)}
+                          className="px-3 py-1 rounded bg-yellow-500 text-white hover:bg-yellow-600"
+                        >
+                          ✏️ Sửa
+                        </button>
+
+                        <button
+                          onClick={() => handleDelete(post.id)}
+                          className="px-3 py-1 rounded bg-red-600 text-white hover:bg-red-700"
+                        >
+                          🗑️ Xoá
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          ))}
+
+          {posts.length === 0 && (
+            <p className="text-gray-500">Chưa có bài viết nào.</p>
+          )}
+        </div>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default HomePage;
